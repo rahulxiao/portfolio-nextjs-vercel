@@ -15,8 +15,28 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rahul Biswas",
-  description: "Portfolio of Rahul Biswas",
+  metadataBase: new URL("https://www.rahulxiao.cloud"),
+  title: {
+    default: "Rahul Biswas | Full Stack Developer",
+    template: "%s | Rahul Biswas",
+  },
+  description: "Portfolio of Rahul Biswas, a full stack developer.",
+  keywords: ["Rahul Biswas", "Full Stack Developer", "Portfolio", "Web Development", "React", "Next.js"],
+  authors: [{ name: "Rahul Biswas" }],
+  creator: "Rahul Biswas",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://www.rahulxiao.cloud",
+    title: "Rahul Biswas | Full Stack Developer",
+    description: "Portfolio of Rahul Biswas, a full stack developer.",
+    siteName: "Rahul Biswas Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Rahul Biswas | Full Stack Developer",
+    description: "Portfolio of Rahul Biswas, a full stack developer.",
+  },
 };
 
 export default function RootLayout({
