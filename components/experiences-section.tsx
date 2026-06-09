@@ -5,6 +5,17 @@ import { BriefcaseIcon, CalendarIcon, MapPinIcon, GraduationCapIcon, AwardIcon, 
 
 const experiences = [
     {
+        title: "Full Stack Developer Intern",
+        company: "Deepchain Labs",
+        location: "Remote",
+        period: "Jan 2026 – May 2026",
+        description: "Worked on a Web3 application as a Frontend Developer, creating modern and responsive user interfaces with Next.js and Tailwind CSS. Additionally, contributed to a project management platform as a Full Stack Developer, building scalable frontend components, REST APIs, and database-driven features using NestJS, PostgreSQL, and MongoDB. Participated in feature development, performance optimization, and collaborative software delivery.",
+        technologies: ["Next.js", "NestJS", "MongoDB", "PostgreSQL", "Tailwind CSS"],
+        icon: BriefcaseIcon,
+        color: "from-green-500 to-emerald-500",
+        type: "Internship"
+    },
+    {
         title: "Game Developer (Contract)",
         company: "Deepchain Labs",
         location: "Remote",
