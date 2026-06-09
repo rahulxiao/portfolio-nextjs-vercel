@@ -144,7 +144,7 @@ export function Footer() {
                         </Link>
 
                         <span className="font-mono uppercase tracking-tight text-zinc-400">
-                            Designed with ❤️ by Rahul
+                            Crafted by ❤️ RAHUL
                         </span>
                     </div>
                 </div>
