@@ -127,4 +127,20 @@ export const projects: Project[] = [
         github: "",
         link: ""
     },
+    {
+        id: "12",
+        title: "Enterprise CRM & Company Management Suite",
+        description: "A comprehensive full-stack CRM and small-company operations management system built with Next.js and Laravel. Features a complete Contacts & Leads pipeline with customizable grouping, an Employee Management directory, a real-time Timesheet work tracker with session timers, Project and task delegation boards, Client Maintenance tracking with recurring payment intervals, Granular Role & Permission Control (RBAC), analytical Reports, and company-wide Settings including custom mail system configuration.",
+        image: "/image/CRM/Dashboard.png",
+        images: [
+            "/image/CRM/Dashboard.png",
+            "/image/CRM/TimeSheet.png",
+            "/image/CRM/Maintainance.png",
+            "/image/CRM/Roles.png"
+        ],
+        category: "Full-Stack",
+        technologies: ["Next.js", "Laravel", "TypeScript", "Tailwind CSS", "MySQL", "REST API", "Timesheets", "RBAC"],
+        github: "",
+        link: ""
+    },
 ];

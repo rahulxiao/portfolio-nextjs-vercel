@@ -1,7 +1,11 @@
-export const emailConfig = {
-    serviceId: process.env.EMAILJS_SERVICE_ID || "",
-    templateId: process.env.EMAILJS_TEMPLATE_ID || "",
-    publicKey: process.env.EMAILJS_PUBLIC_KEY || "",
-    privateKey: process.env.EMAILJS_PRIVATE_KEY || "",
-    baseUrl: process.env.EMAIL_API_BASE_URL || "",
+export const smtpConfig = {
+    host: process.env.SMTP_HOST || "smtp.gmail.com",
+    port: parseInt(process.env.SMTP_PORT || "587", 10),
+    secure: process.env.SMTP_SECURE === "true" || process.env.SMTP_PORT === "465",
+    auth: {
+        user: process.env.SMTP_USER || "",
+        pass: process.env.SMTP_PASS || "",
+    },
+    from: process.env.SMTP_FROM || process.env.SMTP_USER || "",
+    to: process.env.SMTP_TO || "rahulbiswasaiub@gmail.com",
 };

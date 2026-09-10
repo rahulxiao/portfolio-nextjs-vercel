@@ -8,6 +8,7 @@ import { GithubIcon, ExternalLinkIcon, ArrowLeftIcon, CalendarIcon, Code2Icon, L
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { ProjectGallery } from "@/components/project-gallery";
 
 export default function ProjectDetailsPage({ params }: { params: Promise<{ id: string }> }) {
     const resolvedParams = use(params);
@@ -116,18 +117,9 @@ export default function ProjectDetailsPage({ params }: { params: Promise<{ id: s
                             </div>
                         </div>
 
-                        {/* Project Images Gallery snippet */}
+                        {/* Stacked Project Gallery with Lightbox Popup */}
                         {project.images && project.images.length > 0 && (
-                            <div className="space-y-4">
-                                <h3 className="font-bold">Gallery</h3>
-                                <div className="grid grid-cols-1 gap-4">
-                                    {project.images.map((img, idx) => (
-                                        <div key={idx} className="relative aspect-video rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800">
-                                            <Image src={img} alt={`${project.title} gallery ${idx}`} fill className="object-cover" />
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
+                            <ProjectGallery images={project.images} title={project.title} />
                         )}
                     </div>
                 </div>

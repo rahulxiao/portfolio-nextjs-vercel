@@ -3,7 +3,7 @@ import { MetadataRoute } from "next";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.rahulxiao.cloud";
 
-  const routes = ["", "/about", "/projects", "/experiences", "/skills", "/contact"].map((route) => ({
+  const routes = ["", "/about", "/projects", "/experiences", "/skills", "/contact", "/resume"].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,

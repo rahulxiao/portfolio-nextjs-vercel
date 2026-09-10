@@ -6,7 +6,7 @@ export interface IContactForm {
   message: string;
 }
 
-export interface IEmailJSResponse {
+export interface ISendEmailResponse {
   success: boolean;
   error?: string;
   details?: Record<string, string[] | undefined>;

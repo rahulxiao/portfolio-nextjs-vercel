@@ -6,7 +6,7 @@ import { GlassCard } from "./ui/glass-card";
 import { useContactForm } from "@/hooks/use-contact-form";
 
 export function ContactForm() {
-    const { formData, status, errors, handleChange, handleSubmit } = useContactForm();
+    const { formData, status, errors, errorMessage, handleChange, handleSubmit } = useContactForm();
     
     const isSubmitting = status === "loading";
     const isSubmitted = status === "success";
@@ -74,8 +74,8 @@ export function ContactForm() {
 
                 {isError && !errors.name && !errors.email && !errors.message && (
                     <div className="p-3 bg-red-500/10 border border-red-500/50 rounded-xl flex items-center gap-2 text-red-500 text-sm">
-                        <AlertCircleIcon className="w-4 h-4" />
-                        Something went wrong. Please check your config and try again.
+                        <AlertCircleIcon className="w-4 h-4 shrink-0" />
+                        <span>{errorMessage || "Something went wrong. Please check your config and try again."}</span>
                     </div>
                 )}
                 

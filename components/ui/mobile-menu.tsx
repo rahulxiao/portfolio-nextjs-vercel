@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MenuIcon, XIcon } from "lucide-react";
+import { MenuIcon, XIcon, FileTextIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import Link from "next/link";
@@ -41,6 +41,16 @@ export function MobileMenu({ navItems }: { navItems: NavItem[] }) {
                                 {item.label}
                             </Link>
                         ))}
+                        <button
+                            onClick={() => {
+                                setIsOpen(false);
+                                window.dispatchEvent(new CustomEvent("open-resume-modal"));
+                            }}
+                            className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-purple-600 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/30 transition-colors text-left"
+                        >
+                            <FileTextIcon className="w-4 h-4" />
+                            Resume / CV
+                        </button>
                         <Link href="/contact" onClick={() => setIsOpen(false)}>
                             <Button
                                 size="sm"

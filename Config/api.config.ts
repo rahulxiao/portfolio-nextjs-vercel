@@ -42,7 +42,7 @@ const buildUrl = (path: string, params?: ApiRequest["params"]) => {
 };
 
 const buildHeaders = async (fullUrl: string, customHeaders?: Record<string, string>) => {
-    // If it's an external API (like EmailJS), don't try to fetch cookies or add Auth headers
+    // If it's an external API, don't try to fetch cookies or add Auth headers
     const isInternal = !fullUrl.startsWith("http://") && !fullUrl.startsWith("https://") || 
                        (process.env.BACKEND_API_BASE_URL && fullUrl.startsWith(process.env.BACKEND_API_BASE_URL));
 

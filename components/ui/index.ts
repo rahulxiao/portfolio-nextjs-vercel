@@ -13,3 +13,4 @@ export { SectionHeading } from "./section-heading";
 export { Footer } from "./footer";
 export { ThemeToggle } from "./theme-toggle";
 export { MobileMenu } from "./mobile-menu";
+export { Typewriter } from "./typewriter";

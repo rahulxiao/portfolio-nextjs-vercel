@@ -5,6 +5,7 @@ import { sendEmailAction } from "@/resources/actions";
 
 export const useContactForm = () => {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string>("");
   const [errors, setErrors] = useState<Record<string, string[]>>({});
   const [formData, setFormData] = useState({
     name: "",
@@ -25,6 +26,7 @@ export const useContactForm = () => {
     e.preventDefault();
     setStatus("loading");
     setErrors({});
+    setErrorMessage("");
 
     try {
       const result = await sendEmailAction(formData);
@@ -33,13 +35,15 @@ export const useContactForm = () => {
         setFormData({ name: "", email: "", phone: "", service: "Software Development", message: "" });
       } else {
         setStatus("error");
+        setErrorMessage(result.error || "Failed to send message.");
         if (result.details) {
           setErrors(result.details as Record<string, string[]>);
         }
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
       setStatus("error");
+      setErrorMessage(error?.message || "An unexpected error occurred. Please try again.");
     }
   };
 
@@ -47,6 +51,7 @@ export const useContactForm = () => {
     formData,
     status,
     errors,
+    errorMessage,
     handleChange,
     handleSubmit,
     setFormData,

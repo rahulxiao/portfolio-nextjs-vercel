@@ -35,7 +35,7 @@ const AcademicHeader = () => (
     <div className="flex flex-col gap-4 p-4 h-full w-full bg-black/5 dark:bg-zinc-950/50 rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
         <div className="flex justify-between items-center mb-2">
             <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">AIUB Progress</span>
-            <span className="text-[10px] font-bold text-purple-500">3.48 CGPA</span>
+            <span className="text-[10px] font-bold text-purple-500">Senior Year</span>
         </div>
         <div className="h-6 w-full bg-zinc-200/50 dark:bg-zinc-800/50 rounded-full relative overflow-hidden">
             <div className="absolute left-0 top-0 h-full w-[87%] bg-gradient-to-r from-purple-500 to-blue-500 rounded-full" />

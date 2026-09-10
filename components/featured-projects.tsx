@@ -9,8 +9,10 @@ import Link from "next/link";
 import { projects } from "@/lib/projects-data";
 
 export function FeaturedProjects() {
-    // Select specific projects to feature (SaaS and Useful Calendar)
-    const featuredProjects = projects.filter(p => ["5", "6"].includes(p.id));
+    // Select specific projects to feature (Enterprise CRM Suite and GreenGuestBD)
+    const featuredProjects = ["12", "5"]
+        .map(id => projects.find(p => p.id === id))
+        .filter((p): p is (typeof projects)[number] => Boolean(p));
 
     return (
         <section id="featured-projects" className="py-24 px-6 sm:px-8 lg:px-12 relative overflow-hidden">

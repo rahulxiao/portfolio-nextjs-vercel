@@ -1,10 +1,13 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { StatusIndicator } from "@/components/ui/status-indicator";
 import { GradientText } from "@/components/ui/gradient-text";
 import { SocialLink } from "@/components/ui/social-link";
 import { ScrollIndicator } from "@/components/ui/scroll-indicator";
-import { ArrowUpRightIcon, GithubIcon, LinkedinIcon, MailIcon, TwitterIcon } from "lucide-react";
+import { Typewriter } from "@/components/ui/typewriter";
+import { ArrowUpRightIcon, GithubIcon, LinkedinIcon, MailIcon, TwitterIcon, FileTextIcon } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import profileImage from "@/public/image/raahul_biswas.jpg";
@@ -34,9 +37,21 @@ export function HeroSection() {
                     </h1>
 
                     {/* Subtitle */}
-                    <p className="mb-4 text-left text-xl font-semibold text-zinc-700 dark:text-zinc-300 sm:text-2xl md:text-3xl animate-fade-in-up [animation-delay:200ms]">
-                        Full Stack Developer & Game Developer
-                    </p>
+                    <div className="mb-6 text-left animate-fade-in-up [animation-delay:200ms] min-h-[2.25rem] sm:min-h-[2.75rem] md:min-h-[3rem] flex items-center">
+                        <Typewriter
+                            words={[
+                                "Full Stack Developer",
+                                "Game Developer",
+                                "Mobile App Developer"
+                            ]}
+                            typingSpeed={70}
+                            deletingSpeed={35}
+                            pauseDuration={2200}
+                            className="font-saurashtra text-2xl sm:text-3xl md:text-4xl font-bold"
+                            textClassName="bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 dark:from-purple-400 dark:via-pink-400 dark:to-cyan-400 bg-clip-text text-transparent drop-shadow-sm"
+                            cursorClassName="bg-gradient-to-b from-purple-500 to-pink-500 dark:from-purple-400 dark:to-cyan-400 shadow-[0_0_12px_rgba(168,85,247,0.7)]"
+                        />
+                    </div>
 
                     {/* Description */}
                     <p className="mb-12 text-left text-base text-zinc-600 dark:text-zinc-400 sm:text-lg md:text-xl animate-fade-in-up [animation-delay:400ms]">
@@ -64,6 +79,16 @@ export function HeroSection() {
                                 <MailIcon className="ml-1 transition-transform group-hover:scale-110" />
                             </Button>
                         </Link>
+
+                        <Button
+                            size="lg"
+                            variant="outline"
+                            onClick={() => window.dispatchEvent(new CustomEvent("open-resume-modal"))}
+                            className="group border-2 border-purple-500/30 bg-purple-50/50 dark:bg-purple-950/20 backdrop-blur-sm transition-all hover:scale-105 hover:border-purple-500 hover:bg-purple-100/50 dark:hover:bg-purple-950/40 text-purple-600 dark:text-purple-300"
+                        >
+                            <FileTextIcon className="mr-1.5 h-4 w-4 transition-transform group-hover:scale-110" />
+                            Resume / CV
+                        </Button>
                     </div>
 
                     {/* Social Links */}

@@ -3,6 +3,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { AnimatedBackground, Footer } from "@/components/ui";
+import { ChatBot } from "@/components/chatbot";
+import { CommandPalette } from "@/components/command-palette";
+import { ResumeModal } from "@/components/resume-modal";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -53,6 +56,9 @@ export default function RootLayout({
           <Header />
           <main className="min-h-screen">{children}</main>
           <Footer />
+          <ChatBot />
+          <CommandPalette />
+          <ResumeModal />
         </AnimatedBackground>
       </body>
     </html>
