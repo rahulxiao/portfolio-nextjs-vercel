@@ -3,7 +3,7 @@ import { PageHead, WorkBlock } from "@/components/sections";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Web apps, mobile apps and games built by Rahul Biswas.",
+  description: "Portfolio of Rahul Biswas, full-stack and game developer: web apps, mobile apps and games with screenshots, stack and links.",
   alternates: { canonical: "/projects" },
 };
 

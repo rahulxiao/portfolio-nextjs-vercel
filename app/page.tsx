@@ -6,6 +6,8 @@ import { roman, shortTitle } from "@/lib/utils";
 import { LocalTime } from "@/components/local-time";
 import { EMAIL } from "@/components/site-footer";
 import { ModelViewer } from "@/components/model-viewer";
+export const metadata = { alternates: { canonical: "/" } };
+
 const byId = (ids: string[]) => ids.map((id) => shortTitle(projects.find((p) => p.id === id)!.title));
 
 // The home page is a table of contents; each entry briefly says what is behind it.
