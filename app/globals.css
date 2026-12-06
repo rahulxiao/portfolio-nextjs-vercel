@@ -79,3 +79,10 @@ body {
 .link:hover {
   color: var(--accent);
 }
+
+/* 3D tilt (components/tilt.tsx) */
+.tilt-scene { perspective: 900px; }
+.tilt-body { transform-style: preserve-3d; will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .tilt-body { transform: none !important; transition: none !important; }
+}

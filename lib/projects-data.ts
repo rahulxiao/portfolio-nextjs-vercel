@@ -130,7 +130,7 @@ export const projects: Project[] = [
     {
         id: "12",
         title: "Enterprise CRM & Company Management Suite",
-        description: "A comprehensive full-stack CRM and small-company operations management system built with Next.js and Laravel. Features a complete Contacts & Leads pipeline with customizable grouping, an Employee Management directory, a real-time Timesheet work tracker with session timers, Project and task delegation boards, Client Maintenance tracking with recurring payment intervals, Granular Role & Permission Control (RBAC), analytical Reports, and company-wide Settings including custom mail system configuration.",
+        description: "A comprehensive full-stack CRM and small-company operations management system built with Next.js and Laravel. A complete Contacts & Leads pipeline with customizable grouping. An Employee Management directory. A real-time Timesheet work tracker with session timers. Project and task delegation boards. Client Maintenance tracking with recurring payment intervals. Granular Role & Permission Control (RBAC). Analytical Reports and company-wide Settings, including custom mail system configuration.",
         image: "/image/CRM/Dashboard.webp",
         images: [
             "/image/CRM/Dashboard.webp",
@@ -146,7 +146,9 @@ export const projects: Project[] = [
     {
         id: "13",
         title: "Doctor Portfolio Demo",
-        description: "A demo portfolio website for a doctor, deployed live on Vercel.",
+        description: "A clean, responsive website for a medical professional, shown with a sample cardiologist profile. A hero with key stats and a Book Appointment button leads into an about section with credentials, four service cards, clickable focus areas and a timeline of academic and clinical milestones, plus testimonials and a contact section.",
+        image: "/image/doctor1.webp",
+        images: ["/image/doctor1.webp", "/image/doctor2.webp", "/image/doctor3.webp"],
         category: "Web",
         technologies: [],
         github: "",
@@ -155,7 +157,9 @@ export const projects: Project[] = [
     {
         id: "14",
         title: "Dugga - Durga Puja Songs",
-        description: "A Bengali-language Durga Puja music page that plays a festival playlist of 13 songs through YouTube embeds, with a timer and a playlist queue.",
+        description: "A festive Bengali music page for Durga Puja 2026. It has a live countdown to the festival, a box to paste any YouTube or Spotify link and play it, a full player with queue and volume controls, a live listener count, and a playlist of Bangla festival and nostalgia songs, all over an illustrated night-time puja scene.",
+        image: "/image/dugga1.webp",
+        images: ["/image/dugga1.webp"],
         category: "Web",
         technologies: [],
         github: "",
