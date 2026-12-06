@@ -1,18 +1,19 @@
-import { ContactSection } from "@/components/contact-section";
-import { AnimatedBackground } from "@/components/ui/animated-background";
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { ContactBlock, PageHead } from "@/components/sections";
 
 export const metadata: Metadata = {
-    title: "Contact",
-    description: "Get in touch with me for freelance opportunities, collaborations, or just to say hi.",
+  title: "Contact",
+  description: "Get in touch with Rahul Biswas for freelance work, collaborations or a full-time role.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
-    return (
-        // <AnimatedBackground>
-        <div className="pt-20">
-            <ContactSection />
-        </div>
-        // </AnimatedBackground> 
-    );
+  return (
+    <div className="wrap pt-8 sm:pt-14">
+      <PageHead title="Contact" note="Open to full-time, contract and freelance work. Email is fastest." />
+      <div className="border-t border-line pt-10">
+        <ContactBlock />
+      </div>
+    </div>
+  );
 }

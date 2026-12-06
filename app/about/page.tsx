@@ -1,30 +1,33 @@
-import { AboutSection } from "@/components/about-section";
-import { GithubActivity } from "@/components/github-activity";
-import { DeveloperSetup } from "@/components/developer-setup";
-import { ServicesSection } from "@/components/services-section";
-import { SkillsSection } from "@/components/skills-section";
-import { HowItWorks } from "@/components/how-it-works";
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { PHOTO, honors } from "@/lib/profile";
+import { InterestsBlock, PageHead, StoryBlock, ValuesBlock } from "@/components/sections";
 
 export const metadata: Metadata = {
-    title: "About Me | Rahul Biswas",
-    description: "Learn more about my background, technical environment, skills, services, and engineering philosophy.",
+  title: "About",
+  description: "Who Rahul Biswas is, what he is interested in and what he values when building software and games.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
-    return (
-        <div className="pt-16 sm:pt-20">
-            <AboutSection />
-            
-            {/* Live GitHub Activity, Tech Radar & Developer Setup */}
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 space-y-8">
-                <GithubActivity />
-                <DeveloperSetup />
-            </div>
-
-            <ServicesSection />
-            <SkillsSection />
-            <HowItWorks />
+  return (
+    <div className="wrap pt-8 sm:pt-14">
+      <PageHead title="About" note="A full-stack and game developer from Bangladesh. This page is who I am; the other pages go deeper." />
+      <div className="grid gap-12 border-t border-line pt-10 lg:grid-cols-[1fr_16rem]">
+        <div className="space-y-20">
+          <StoryBlock title="Story" />
+          <InterestsBlock />
+          <ValuesBlock />
         </div>
-    );
+        <aside className="space-y-4 lg:sticky lg:top-8 lg:self-start">
+          <Image src={PHOTO} alt="Rahul Biswas" width={1000} height={1000} sizes="256px" className="h-auto w-full max-w-64 border border-line" />
+          <ul className="space-y-1 text-sm">
+            {honors.map((h) => (
+              <li key={h} className="flex gap-2"><span className="text-accent">★</span>{h}</li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </div>
+  );
 }

@@ -1,18 +1,17 @@
-import { ProjectsSection } from "@/components/projects-section";
-import { AnimatedBackground } from "@/components/ui/animated-background";
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { PageHead, WorkBlock } from "@/components/sections";
 
 export const metadata: Metadata = {
-    title: "Projects",
-    description: "Explore my portfolio of projects, including web applications, tools, and open-source contributions.",
+  title: "Work",
+  description: "Web apps, mobile apps and games built by Rahul Biswas.",
+  alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {
-    return (
-        // <AnimatedBackground>
-        <div className="pt-20">
-            <ProjectsSection />
-        </div>
-        // </AnimatedBackground>
-    );
+  return (
+    <div className="wrap pt-8 sm:pt-14">
+      <PageHead title="Work" note="Web platforms, mobile apps and games. Open any project for the full description, stack and links." />
+      <WorkBlock title="All projects" />
+    </div>
+  );
 }

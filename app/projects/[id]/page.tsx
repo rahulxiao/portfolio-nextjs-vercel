@@ -1,129 +1,149 @@
-"use client";
-
-import { use } from "react";
-import { projects } from "@/lib/projects-data";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { GithubIcon, ExternalLinkIcon, ArrowLeftIcon, CalendarIcon, Code2Icon, LayersIcon } from "lucide-react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ProjectGallery } from "@/components/project-gallery";
+import { notFound } from "next/navigation";
+import { projects } from "@/lib/projects-data";
+import { shortTitle } from "@/lib/utils";
 
-export default function ProjectDetailsPage({ params }: { params: Promise<{ id: string }> }) {
-    const resolvedParams = use(params);
-    const project = projects.find((p) => p.id === resolvedParams.id);
+type Props = { params: Promise<{ id: string }> };
 
-    if (!project) {
-        return (
-            <div className="flex flex-col items-center justify-center min-vh-100 p-20">
-                <h1 className="text-4xl font-bold mb-4">Project Not Found</h1>
-                <Link href="/projects">
-                    <Button variant="outline">Back to Projects</Button>
-                </Link>
+export const generateStaticParams = () => projects.map((p) => ({ id: p.id }));
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const p = projects.find((x) => x.id === id);
+  if (!p) return {};
+  return {
+    title: shortTitle(p.title),
+    description: p.description.slice(0, 160),
+    alternates: { canonical: `/projects/${p.id}` },
+    openGraph: p.image ? { images: [p.image] } : undefined,
+  };
+}
+
+const Btn = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="label border border-ink px-4 py-2 text-ink transition-colors hover:border-accent hover:bg-accent hover:text-paper"
+  >
+    {children}
+  </a>
+);
+
+export default async function ProjectPage({ params }: Props) {
+  const { id } = await params;
+  const i = projects.findIndex((x) => x.id === id);
+  if (i < 0) notFound();
+  const project = projects[i];
+  const prev = projects[i - 1];
+  const next = projects[i + 1];
+
+  const images = project.images?.length ? project.images : project.image ? [project.image] : [];
+  const sentences = project.description.split(/(?<=\.)\s+/);
+  const overview = sentences.length > 2 ? sentences[0] : project.description;
+  const highlights = sentences.length > 2 ? sentences.slice(1) : [];
+  const name = shortTitle(project.title);
+
+  return (
+    <article className="wrap pt-8 sm:pt-14">
+      <p className="label mb-4 flex justify-between">
+        <Link href="/projects" className="hover:text-accent transition-colors">← All work</Link>
+        <span>{String(i + 1).padStart(2, "0")} / {projects.length}</span>
+      </p>
+      <h1 className="font-display text-[clamp(3rem,9vw,8rem)] leading-[0.9]">{name}</h1>
+
+      {images[0] && (
+        <Image
+          src={images[0]}
+          alt={`${name} screenshot`}
+          width={1400}
+          height={875}
+          priority
+          sizes="(min-width: 1280px) 1200px, 100vw"
+          className="mt-10 h-auto w-full border border-line"
+        />
+      )}
+
+      <div className="mt-12 grid gap-10 md:grid-cols-[16rem_1fr] md:gap-16">
+        <dl className="space-y-6">
+          <div>
+            <dt className="label">Type</dt>
+            <dd className="mt-1">{project.category}</dd>
+          </div>
+          {project.technologies.length > 0 && (
+            <div>
+              <dt className="label">Stack</dt>
+              <dd className="mt-2 flex flex-wrap gap-2">
+                {project.technologies.map((t) => (
+                  <span key={t} className="label border border-line px-2 py-1 normal-case tracking-normal">{t}</span>
+                ))}
+              </dd>
             </div>
-        );
-    }
+          )}
+          <div>
+            <dt className="label">Links</dt>
+            <dd className="mt-2 flex flex-wrap gap-2">
+              {project.link && <Btn href={project.link}>Live site ↗</Btn>}
+              {project.github && <Btn href={project.github}>Source code ↗</Btn>}
+              {!project.link && !project.github && <span className="text-mute">No public link</span>}
+            </dd>
+          </div>
+        </dl>
 
-    return (
-        <div className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 -mt-[80px]">
-            {/* Header / Hero */}
-            <div className="relative h-[65vh] w-full overflow-hidden">
-                <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover opacity-40 blur-[2px]"
-                    priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/20 dark:via-zinc-950/20 to-white dark:to-zinc-950" />
-                <div className="absolute inset-0 flex items-center justify-center p-6 pt-24">
-                    <div className="max-w-4xl w-full">
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5 }}
-                        >
-                            <Link href="/projects" className="inline-flex items-center text-sm font-medium text-purple-600 dark:text-purple-400 mb-6 hover:underline">
-                                <ArrowLeftIcon className="mr-2 h-4 w-4" /> Back to Portfolio
-                            </Link>
-                            <Badge className="mb-4 bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300 border-none px-4 py-1">
-                                {project.category}
-                            </Badge>
-                            <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-6">
-                                {project.title}
-                            </h1>
-                            <div className="flex flex-wrap gap-4">
-                                {project.github && (
-                                    <Button asChild className="rounded-full px-8">
-                                        <a href={project.github} target="_blank" rel="noopener noreferrer">
-                                            <GithubIcon className="mr-2 h-4 w-4" /> View Code
-                                        </a>
-                                    </Button>
-                                )}
-                                {project.link && (
-                                    <Button asChild variant="outline" className="rounded-full px-8 bg-white/50 dark:bg-zinc-800/50 backdrop-blur-sm">
-                                        <a href={project.link} target="_blank" rel="noopener noreferrer">
-                                            <ExternalLinkIcon className="mr-2 h-4 w-4" /> Live Demo
-                                        </a>
-                                    </Button>
-                                )}
-                            </div>
-                        </motion.div>
-                    </div>
-                </div>
-            </div>
-
-            {/* Content */}
-            <div className="max-w-4xl mx-auto px-6 py-20">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-                    <div className="md:col-span-2">
-                        <h2 className="text-2xl font-bold mb-6 flex items-center">
-                            <LayersIcon className="mr-3 h-6 w-6 text-purple-500" /> Project Overview
-                        </h2>
-                        <p className="text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed mb-10">
-                            {project.description}
-                        </p>
-
-                        <h2 className="text-2xl font-bold mb-6 flex items-center">
-                            <Code2Icon className="mr-3 h-6 w-6 text-purple-500" /> Technologies Used
-                        </h2>
-                        <div className="flex flex-wrap gap-3 mb-10">
-                            {project.technologies.map((tech) => (
-                                <span
-                                    key={tech}
-                                    className="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm font-bold"
-                                >
-                                    {tech}
-                                </span>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div className="space-y-8">
-                        <div className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800">
-                            <h3 className="font-bold mb-4 flex items-center">
-                                <CalendarIcon className="mr-2 h-4 w-4 text-purple-500" /> Project Info
-                            </h3>
-                            <div className="space-y-4 text-sm">
-                                <div className="flex justify-between">
-                                    <span className="text-zinc-500">Category</span>
-                                    <span className="font-medium">{project.category}</span>
-                                </div>
-                                <div className="flex justify-between">
-                                    <span className="text-zinc-500">Status</span>
-                                    <span className="font-medium text-green-500">Completed</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Stacked Project Gallery with Lightbox Popup */}
-                        {project.images && project.images.length > 0 && (
-                            <ProjectGallery images={project.images} title={project.title} />
-                        )}
-                    </div>
-                </div>
-            </div>
+        <div className="max-w-2xl">
+          <h2 className="label mb-3">Overview</h2>
+          <p className="text-xl leading-relaxed">{overview}</p>
+          {highlights.length > 0 && (
+            <>
+              <h2 className="label mb-3 mt-10">Highlights</h2>
+              <ul className="space-y-3 border-t border-line">
+                {highlights.map((h) => (
+                  <li key={h} className="flex gap-3 border-b border-line py-3 leading-relaxed">
+                    <span aria-hidden className="text-accent">→</span>
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
-    );
+      </div>
+
+      {images.length > 1 && (
+        <section className="mt-16">
+          <h2 className="label mb-4">Screenshots ({images.length})</h2>
+          <div className="grid gap-6 sm:grid-cols-2">
+            {images.slice(1).map((src, n) => (
+              <Image
+                key={src}
+                src={src}
+                alt={`${name} screenshot ${n + 2}`}
+                width={1400}
+                height={875}
+                sizes="(min-width: 1024px) 600px, 100vw"
+                className="h-auto w-full border border-line"
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <nav aria-label="More projects" className="mt-20 grid border-y border-line sm:grid-cols-2">
+        {prev ? (
+          <Link href={`/projects/${prev.id}`} className="group border-b border-line p-5 sm:border-b-0 sm:border-r">
+            <span className="label">← Previous</span>
+            <span className="font-display mt-1 block text-3xl transition-colors group-hover:text-accent">{shortTitle(prev.title)}</span>
+          </Link>
+        ) : <span />}
+        {next && (
+          <Link href={`/projects/${next.id}`} className="group p-5 sm:text-right">
+            <span className="label">Next →</span>
+            <span className="font-display mt-1 block text-3xl transition-colors group-hover:text-accent">{shortTitle(next.title)}</span>
+          </Link>
+        )}
+      </nav>
+    </article>
+  );
 }
