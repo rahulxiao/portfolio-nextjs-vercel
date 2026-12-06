@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/lib/projects-data";
 import {
-  PHOTO, facts, services, experience, education, honors, interests, principles, process, toolbox, skills,
+  PHOTO, facts, services, experience, education, honors, interests, principles, process, toolbox, skills, faqs,
 } from "@/lib/profile";
 import { WorkBrowser } from "./work-browser";
 import { ContactForm } from "./contact-form";
@@ -200,5 +200,19 @@ export function PageHead({ title, note }: { title: string; note?: string }) {
       <h1 className="font-display text-[clamp(3.5rem,12vw,10rem)] leading-[0.9]">{title}</h1>
       {note && <p className="mt-6 max-w-2xl text-xl leading-snug">{note}</p>}
     </header>
+  );
+}
+
+export function FaqBlock() {
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  };
+  return (
+    <Block id="faq" title="Questions">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <Rows rows={faqs} />
+    </Block>
   );
 }

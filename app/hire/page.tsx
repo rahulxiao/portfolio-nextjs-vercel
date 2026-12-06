@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: "Hire Rahul Biswas",
   description:
-    "One-page brief: experience, projects, skills, services and contact details for hiring Rahul Biswas, full-stack and game developer.",
+    "Hire Rahul Biswas, a full-stack and game developer. One-page brief with experience, projects, skills, services and contact details. Open to freelance, contract and full-time work.",
   alternates: { canonical: "/hire" },
 };
 

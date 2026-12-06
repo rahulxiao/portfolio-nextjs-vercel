@@ -1,0 +1,12 @@
+# Rahul Biswas
+
+> Full-stack and game developer. Builds web apps, mobile apps and games with Next.js, NestJS, Laravel and Unreal Engine. Open to freelance, contract and full-time work.
+
+- [Home](https://www.rahulxiao.cloud/): overview
+- [Hire me: one-page brief](https://www.rahulxiao.cloud/hire): experience, projects, skills, services, contact
+- [Work](https://www.rahulxiao.cloud/projects): 14 projects with screenshots, stack and links
+- [About](https://www.rahulxiao.cloud/about): background, interests, FAQ
+- [Experience](https://www.rahulxiao.cloud/experiences): Deepchain Labs (intern 2026, contract game developer 2024-2025), BSc CSE at AIUB
+- [Skills](https://www.rahulxiao.cloud/skills)
+- [Services](https://www.rahulxiao.cloud/services)
+- [Contact](https://www.rahulxiao.cloud/contact): rahulbiswasaiub@gmail.com

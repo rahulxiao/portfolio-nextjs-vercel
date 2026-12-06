@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PHOTO, honors } from "@/lib/profile";
-import { InterestsBlock, PageHead, StoryBlock, ValuesBlock } from "@/components/sections";
+import { FaqBlock, InterestsBlock, PageHead, StoryBlock, ValuesBlock } from "@/components/sections";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Who Rahul Biswas is, what he is interested in and what he values when building software and games.",
+  description: "Who Rahul Biswas is: a full-stack and game developer, his interests, what he values and answers to common questions.",
   alternates: { canonical: "/about" },
 };
 
@@ -18,6 +18,7 @@ export default function AboutPage() {
           <StoryBlock title="Story" />
           <InterestsBlock />
           <ValuesBlock />
+          <FaqBlock />
         </div>
         <aside className="space-y-4 lg:sticky lg:top-8 lg:self-start">
           <Image src={PHOTO} alt="Rahul Biswas" width={1000} height={1000} sizes="256px" className="h-auto w-full max-w-64 border border-line" />

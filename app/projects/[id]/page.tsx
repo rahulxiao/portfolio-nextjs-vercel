@@ -13,11 +13,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const p = projects.find((x) => x.id === id);
   if (!p) return {};
+  const title = shortTitle(p.title);
+  const first = p.description.split(/(?<=\.)\s+/)[0];
+  const description = first.length > 160 ? `${first.slice(0, 157).replace(/\s+\S*$/, "")}…` : first;
   return {
-    title: shortTitle(p.title),
-    description: p.description.slice(0, 160),
+    title,
+    description,
     alternates: { canonical: `/projects/${p.id}` },
-    openGraph: p.image ? { images: [p.image] } : undefined,
+    openGraph: { type: "article", title: `${title} | Rahul Biswas`, description, url: `/projects/${p.id}`, images: p.image ? [p.image] : undefined },
   };
 }
 

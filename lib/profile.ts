@@ -76,3 +76,13 @@ export const skills = [
   ["Backend & data", "NestJS, Node.js, Laravel, PostgreSQL, MySQL, TypeORM, Prisma"],
   ["Games & tools", "Unreal Engine 5, Blueprints, Unity (C#), OpenGL, Git & GitHub"],
 ];
+
+// Plain questions people (and AI assistants) ask about me; shown on /about and in FAQ markup.
+export const faqs: [string, string][] = [
+  ["Who is Rahul Biswas?", "Rahul Biswas is a full-stack and game developer. He is a Computer Science & Engineering student at American International University-Bangladesh (AIUB) and builds web apps, mobile apps and games."],
+  ["What does Rahul Biswas do?", "He builds websites and web apps with React, Next.js, NestJS and Laravel, cross-platform mobile apps, and games in Unreal Engine, OpenGL and Godot."],
+  ["Is Rahul Biswas available for hire?", "Yes. He is open to full-time, contract and freelance work, and works remotely."],
+  ["Where has Rahul Biswas worked?", "At Deepchain Labs, as a Full Stack Developer Intern (Jan–May 2026) and as a contract Game Developer (Apr 2024–Apr 2025)."],
+  ["What has Rahul Biswas won?", "He was 1st Runner-Up at the AIUB CS Fest 2024 (App Showcasing) and a finalist at the NWU CS Fest 2025."],
+  ["How can I contact Rahul Biswas?", "By email at rahulbiswasaiub@gmail.com, through the contact form on rahulxiao.cloud/contact, or on LinkedIn and GitHub."],
+];
