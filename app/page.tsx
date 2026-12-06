@@ -5,6 +5,7 @@ import { PHOTO, experience, honors, services, skills } from "@/lib/profile";
 import { roman, shortTitle } from "@/lib/utils";
 import { LocalTime } from "@/components/local-time";
 import { EMAIL } from "@/components/site-footer";
+import { ModelViewer } from "@/components/model-viewer";
 const byId = (ids: string[]) => ids.map((id) => shortTitle(projects.find((p) => p.id === id)!.title));
 
 // The home page is a table of contents; each entry briefly says what is behind it.
@@ -49,7 +50,7 @@ const toc = [
 
 export default function Home() {
   return (
-    <div className="wrap grid gap-12 pt-8 sm:pt-14 md:grid-cols-[1fr_18rem]">
+    <div className="wrap grid gap-12 pt-8 sm:pt-14 md:grid-cols-[1fr_26rem]">
       <div>
         <p className="label mb-6 flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="inline-block h-2 w-2 rounded-full bg-accent" />
@@ -93,7 +94,7 @@ export default function Home() {
         </nav>
       </div>
 
-      <figure className="max-w-xs md:sticky md:top-8 md:self-start md:pt-10">
+      <figure className="max-w-sm md:self-start md:pt-10">
         <Image
           src={PHOTO}
           alt="Rahul Biswas smiling at the camera"
@@ -101,9 +102,12 @@ export default function Home() {
           height={1000}
           priority
           sizes="288px"
-          className="h-auto w-full border border-line"
+          className="h-auto w-72 max-w-full border border-line"
         />
         <figcaption className="label mt-2">Fig. 1 — Rahul Biswas</figcaption>
+        <div className="mt-8">
+          <ModelViewer src="/models/mushroom-potion.fbx" texture="/models/Mushroom.png" label="Mushroom potion (3D model)" />
+        </div>
       </figure>
     </div>
   );
